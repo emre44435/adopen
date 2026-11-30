@@ -4,10 +4,10 @@
    Kimlikleri yalnız işletmenin kendi Google Ads / Analytics hesabından alın. */
 window.ADOPEN_CONFIG = Object.freeze({
   productionHosts: ['darendeadopen.com', 'www.darendeadopen.com'],
-  trackingMode: 'direct',
+  trackingMode: 'gtm',
   googleAdsId: '',
   ga4Id: '',
-  gtmId: '',
+  gtmId: 'GTM-58MBXNFG',
   conversions: {
     phone_click: '',
     whatsapp_click: '',

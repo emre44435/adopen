@@ -44,6 +44,12 @@
   }
   if(choice) updateConsent(choice);
   function event(name, context = {}, callback) {
+    const enabled = production && choice === 'accepted';
+    // GTM yüklenirken dataLayer içindeki önceki olayları da işler.
+    if (mode === 'gtm' && !enabled) {
+      callback?.();
+      return;
+    }
     const now=Date.now();
     if(now-(recent.get(name)||0)<1800){callback?.();return;}
     recent.set(name,now);
@@ -51,7 +57,6 @@
     const payload={event:name,event_category:'contact',page_path:location.pathname,placement:String(context.placement||'content').slice(0,50),service:String(context.service||document.body.dataset.service||'general').slice(0,50)};
     window.dataLayer.push(payload);
     if(debug) console.info('[Adopen ölçüm]',payload);
-    const enabled = production && choice === 'accepted';
     if(enabled && mode==='direct') {
       if(validGA4) window.gtag('event',name,{send_to:cfg.ga4Id,event_category:'contact',page_location:safeLocation,page_referrer:'',placement:payload.placement,service:payload.service,transport_type:'beacon',debug_mode:debug});
       const label=(cfg.conversions||{})[name];
