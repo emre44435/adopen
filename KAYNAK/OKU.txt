@@ -1,0 +1,4 @@
+Kaynak sayfaları yeniden üretmek için bu klasörde python3 scripts/build.py çalıştırın.
+Gerekli statik varlıklar dist/assets altında dahildir.
+Kontrol: python3 scripts/check.py ve node scripts/check-tracking.cjs
+Üretilen dist içeriğini yayın köküne yükleyebilirsiniz.
